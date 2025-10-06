@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شروحات مس جهاد المصري - توبي</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        /* تنسيقات خاصة بالفيديو لضمان التجاوب والاحترافية (مكررة من التنسيقات السابقة) */
+        .video-player {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* نسبة 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px; 
+        }
+        
+        .video-player iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .teacher-info {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(157, 0, 255, 0.4);
+        }
+        
+        .teacher-info-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-left: 20px;
+            border: 3px solid var(--neon-purple);
+        }
+        
+        .teacher-info-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .teacher-info h2 {
+            margin: 0;
+            color: var(--neon-purple);
+            text-shadow: var(--neon-glow);
+        }
+        
+        .teacher-info p {
+            color: var(--text-muted);
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="brand">
+            <h1 class="hidden-brand">منصة توبي التعليمية الشاملة</h1> 
+            <div class="muted">بالتعاون مع مس جهاد المصري وسنتر فيوتشر</div>
+        </div>
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleUserMenu()"><i class="fas fa-ellipsis-v"></i> </button>
+            <div class="user-menu" id="userMenu">
+                <div class="profile-summary"><div class="avatar menu-avatar" id="menuAvatar"><img src="" alt="avatar"></div><div id="welcomeMenu" style="font-weight: 600; margin-top: 5px;">أهلاً يا [اسم الطالب]</div> </div>
+                <hr><a href="results.html" class="menu-item"><i class="fas fa-chart-line"></i> درجاتي</a><a href="profile.html?action=changePass" class="menu-item"><i class="fas fa-lock"></i> تغيير كلمة السر</a><a href="profile.html?action=changeAvatar" class="menu-item"><i class="fas fa-image"></i> تغيير صورة البروفايل</a><a href="#" class="menu-item logout-link" onclick="confirmLogout(event)"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sidebar">
+        <a href="index.html">الرئيسية</a>
+        <a href="notes.html">ملازم وملاحظات</a>
+        <a href="videos.html" class="active">شروحات فيديو</a>
+        <a href="exams.html">الاختبارات</a>
+        <a href="schedule.html">الجدول الدراسي</a>
+        <a href="teachers.html">المدرسون</a>
+        <a href="leaders.html">لوحة الشرف</a>
+    </nav>
+
+    <main class="content">
+        <div class="teacher-info">
+            <div class="teacher-info-avatar">
+                <img src="placeholder-avatar.png" alt="صورة مس جهاد المصري">
+            </div>
+            <div>
+                <h2>شروحات مس جهاد المصري للكيمياء</h2>
+                <p>قائمة كاملة بجميع الدروس والشروحات المتاحة للمراجعة.</p>
+            </div>
+        </div>
+        
+        <section class="videos-grid"> 
+            
+            <div class="video-card">
+                <div class="video-player">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_1" allowfullscreen></iframe>
+                </div>
+                <div class="video-details">
+                    <h3>الباب الثاني: التحليل الكيميائي - مقدمة أساسية</h3>
+                    <p class="video-description">شرح مفصل للجزء النظري من التحليل الكيميائي. فهم التفاعلات الكيميائية الأساسية وكيفية استخدام الكواشف. هذا الفيديو يمهد لك لفهم أسئلة الامتحانات الصعبة. (المصدر: قناة مس جهاد المصري)</p>
+                    <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_1" target="_blank" class="watch-btn">مشاهدة الدرس كاملاً</a>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-player">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_2" allowfullscreen></iframe>
+                </div>
+                <div class="video-details">
+                    <h3>الكيمياء العضوية: الهيدروكربونات والألكانات (الجزء الأول)</h3>
+                    <p class="video-description">شرح مبسط ومفصل لتسمية المركبات العضوية وتصنيفها. يشمل هذا الجزء شرح الألكانات بالكامل مع حل تدريبات كتاب الوزارة. لا تفوتوا النصائح لضمان أعلى الدرجات. (المصدر: قناة مس جهاد المصري)</p>
+                    <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_2" target="_blank" class="watch-btn">مشاهدة الدرس كاملاً</a>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-player">
+                    <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_3" allowfullscreen></iframe>
+                </div>
+                <div class="video-details">
+                    <h3>المراجعة النهائية على الاتزان الكيميائي (حلول شاملة)</h3>
+                    <p class="video-description">مراجعة سريعة ومكثفة لجميع قوانين ونظريات الاتزان الكيميائي. حل نماذج امتحانات السنوات السابقة والتطبيق على قاعدة لوشاتيليه. مهم لليلة الامتحان. (المصدر: قناة مس جهاد المصري)</p>
+                    <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_3" target="_blank" class="watch-btn">مشاهدة الدرس كاملاً</a>
+                </div>
+            </div>
+            
+        </section>
+    </main>
+    
+    <div class="study-assistant" id="studyAssistant">
+        <div class="assistant-bubble" id="assistantBubble">ابدأ يومك بتحديد أهداف صغيرة قابلة للتحقيق! 🚀</div>
+        <div class="assistant-icon" onclick="showNewTip()"><i class="fas fa-robot"></i></div>
+    </div>
+    <div id="logoutModal" class="modal">
+        <div class="modal-content"><p>هل أنت متأكد أنك تريد تسجيل الخروج؟</p><div class="modal-actions"><button id="confirmLogoutBtn" class="action-btn confirm-btn">نعم</button><button id="cancelLogoutBtn" class="action-btn cancel-btn">لا</button></div></div>
+    </div>
+
+    <script>
+        // ... [كود دوال loadUserData و toggleUserMenu و confirmLogout و showNewTip] ...
+        
+        // ********************************************************
+        // دالة تحميل بيانات المستخدم والتحقق من الدخول (مهمة جداً)
+        // ********************************************************
+        function loadUserData() {
+            const currentUserData = localStorage.getItem('currentUser');
+            if (!currentUserData) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const user = JSON.parse(currentUserData);
+            document.getElementById('welcomeMenu').textContent = "أهلاً يا " + user.name;
+        }
+
+        // دوال القائمة المنسدلة 
+        function toggleUserMenu() {
+            var menu = document.getElementById('userMenu');
+            menu.classList.toggle('active');
+        }
+
+        // دالة عرض الشاشة المنبثقة
+        function confirmLogout(event) {
+            event.preventDefault(); 
+            document.getElementById('logoutModal').classList.add('visible');
+        }
+
+        // إخفاء الشاشة المنبثقة
+        document.getElementById('cancelLogoutBtn').addEventListener('click', function() {
+            document.getElementById('logoutModal').classList.remove('visible');
+        });
+
+        // الانتقال لصفحة تسجيل الدخول ومسح الجلسة
+        document.getElementById('confirmLogoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('currentUser'); 
+            window.location.href = 'login.html'; 
+        });
+        
+        // دوال البوت
+        const tips = ["لا تؤجل مذاكرة اليوم إلى الغد، التراكم هو العدو الأول! ⏱️","خذ فترات راحة قصيرة كل 45 دقيقة لتنشيط عقلك. ☕","النوم الجيد هو مفتاح التركيز، لا تستهن به أبداً. 😴","جرب طريقة بومودورو: 25 دقيقة مذاكرة، 5 دقائق راحة. 📝","قم بمراجعة سريعة قبل النوم لترسيخ المعلومات. 🌙"];
+        let currentTipIndex = 0;
+        const bubble = document.getElementById('assistantBubble');
+        
+        function showNewTip() {
+            currentTipIndex = (currentTipIndex + 1) % tips.length;
+            bubble.textContent = tips[currentTipIndex];
+            bubble.classList.remove('visible');
+            setTimeout(() => {
+                bubble.classList.add('visible');
+            }, 50);
+        }
+        
+        window.onload = function() {
+            loadUserData(); 
+            bubble.classList.add('visible');
+            setInterval(showNewTip, 10000); 
+        };
+    </script>
+</body>
+</html>

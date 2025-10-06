@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختيار السنة الدراسية - توبي</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        /* تنسيقات إضافية خاصة بهذه الصفحة */
+        .year-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        /* تصميم أزرار اختيار السنة */
+        .year-btn {
+            display: block;
+            background-color: var(--surface-dark);
+            border: 2px solid var(--neon-purple);
+            border-radius: 15px;
+            padding: 40px 20px;
+            color: var(--text-light);
+            font-size: 1.5em;
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 10px rgba(157, 0, 255, 0.3);
+        }
+        
+        .year-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px var(--neon-purple);
+            background-color: rgba(157, 0, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="brand">
+            <h1 class="hidden-brand">منصة توبي التعليمية الشاملة</h1> 
+            <div class="muted">بالتعاون مع مس جهاد المصري وسنتر فيوتشر</div>
+        </div>
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleUserMenu()"><i class="fas fa-ellipsis-v"></i> </button>
+            <div class="user-menu" id="userMenu">
+                <div class="profile-summary"><div class="avatar menu-avatar" id="menuAvatar"><img src="" alt="avatar"></div><div id="welcomeMenu" style="font-weight: 600; margin-top: 5px;">أهلاً يا [اسم الطالب]</div> </div>
+                <hr><a href="results.html" class="menu-item"><i class="fas fa-chart-line"></i> درجاتي</a><a href="profile.html?action=changePass" class="menu-item"><i class="fas fa-lock"></i> تغيير كلمة السر</a><a href="profile.html?action=changeAvatar" class="menu-item"><i class="fas fa-image"></i> تغيير صورة البروفايل</a><a href="#" class="menu-item logout-link" onclick="confirmLogout(event)"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sidebar">
+        <a href="index.html">الرئيسية</a>
+        <a href="notes.html">ملازم وملاحظات</a>
+        <a href="videos.html" class="active">شروحات فيديو</a>
+        <a href="exams.html">الاختبارات</a>
+        <a href="schedule.html">الجدول الدراسي</a>
+        <a href="teachers.html">المدرسون</a>
+        <a href="leaders.html">لوحة الشرف</a>
+    </nav>
+
+    <main class="content">
+        <h2>اختر السنة الدراسية</h2>
+        <p class="muted">للوصول إلى المواد التعليمية والفيديوهات الخاصة بك.</p>
+        
+        <section class="year-selection-grid"> 
+            <a href="select_subject.html?year=first" class="year-btn">الصف الأول الثانوي</a>
+            <a href="select_subject.html?year=second" class="year-btn">الصف الثاني الثانوي</a>
+            <a href="select_subject.html?year=third" class="year-btn">الصف الثالث الثانوي</a>
+        </section>
+    </main>
+    
+    <div class="study-assistant" id="studyAssistant">
+        <div class="assistant-bubble" id="assistantBubble">ابدأ يومك بتحديد أهداف صغيرة قابلة للتحقيق! 🚀</div>
+        <div class="assistant-icon" onclick="showNewTip()"><i class="fas fa-robot"></i></div>
+    </div>
+    <div id="logoutModal" class="modal">
+        <div class="modal-content"><p>هل أنت متأكد أنك تريد تسجيل الخروج؟</p><div class="modal-actions"><button id="confirmLogoutBtn" class="action-btn confirm-btn">نعم</button><button id="cancelLogoutBtn" class="action-btn cancel-btn">لا</button></div></div>
+    </div>
+
+    <script src="common.js"></script> <script>
+        // دوال القائمة المنسدلة 
+        function toggleUserMenu() {
+            var menu = document.getElementById('userMenu');
+            menu.classList.toggle('active');
+        }
+
+        // دالة عرض الشاشة المنبثقة
+        function confirmLogout(event) {
+            event.preventDefault(); 
+            document.getElementById('logoutModal').classList.add('visible');
+        }
+
+        // إخفاء الشاشة المنبثقة
+        document.getElementById('cancelLogoutBtn').addEventListener('click', function() {
+            document.getElementById('logoutModal').classList.remove('visible');
+        });
+
+        // الانتقال لصفحة تسجيل الدخول ومسح الجلسة
+        document.getElementById('confirmLogoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('currentUser'); 
+            window.location.href = 'login.html'; 
+        });
+        
+        // ********************************************************
+        // دالة تحميل بيانات المستخدم والتحقق من الدخول (مهمة جداً)
+        // ********************************************************
+        function loadUserData() {
+            const currentUserData = localStorage.getItem('currentUser');
+            if (!currentUserData) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const user = JSON.parse(currentUserData);
+            document.getElementById('welcomeMenu').textContent = "أهلاً يا " + user.name;
+        }
+
+        // دوال البوت
+        const tips = ["لا تؤجل مذاكرة اليوم إلى الغد، التراكم هو العدو الأول! ⏱️","خذ فترات راحة قصيرة كل 45 دقيقة لتنشيط عقلك. ☕","النوم الجيد هو مفتاح التركيز، لا تستهن به أبداً. 😴","جرب طريقة بومودورو: 25 دقيقة مذاكرة، 5 دقائق راحة. 📝","قم بمراجعة سريعة قبل النوم لترسيخ المعلومات. 🌙"];
+        let currentTipIndex = 0;
+        const bubble = document.getElementById('assistantBubble');
+        
+        function showNewTip() {
+            currentTipIndex = (currentTipIndex + 1) % tips.length;
+            bubble.textContent = tips[currentTipIndex];
+            bubble.classList.remove('visible');
+            setTimeout(() => {
+                bubble.classList.add('visible');
+            }, 50);
+        }
+        
+        window.onload = function() {
+            loadUserData(); 
+            bubble.classList.add('visible');
+            setInterval(showNewTip, 10000); 
+        };
+    </script>
+</body>
+</html>

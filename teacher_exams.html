@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبارات ومواعيد مس جهاد - توبي</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        .exam-section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .exam-card {
+            background-color: var(--surface-dark);
+            border: 2px solid rgba(157, 0, 255, 0.4);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .exam-card h3 {
+            color: var(--neon-purple);
+            text-shadow: var(--neon-glow-sm);
+            margin-bottom: 15px;
+        }
+        
+        .exam-card p {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+
+        .exam-link {
+            display: block;
+            width: 100%;
+            padding: 10px 15px;
+            margin-top: 15px;
+            background-color: #007bff; /* لون أزرق لزر البداية */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .exam-link:hover {
+            background-color: #0056b3;
+        }
+
+        /* تنسيق مواعيد السنتر */
+        .schedule-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+            text-align: right;
+        }
+        
+        .schedule-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-right: 3px solid #28a745; /* لون أخضر للموعد */
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+
+        .schedule-item strong {
+            color: #28a745;
+            margin-left: 5px;
+        }
+        
+        .schedule-item span {
+            display: block;
+            font-size: 0.8em;
+            color: var(--text-muted);
+        }
+
+        /* تنسيقات معلومات المدرس (مكررة) */
+        .teacher-info {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(157, 0, 255, 0.4);
+        }
+        
+        .teacher-info-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-left: 20px;
+            border: 3px solid var(--neon-purple);
+        }
+        
+        .teacher-info-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .teacher-info h2 {
+            margin: 0;
+            color: var(--neon-purple);
+            text-shadow: var(--neon-glow);
+        }
+        
+        .teacher-info p {
+            color: var(--text-muted);
+            font-size: 1em;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="brand">
+            <h1 class="hidden-brand">منصة توبي التعليمية الشاملة</h1> 
+            <div class="muted">بالتعاون مع مس جهاد المصري وسنتر فيوتشر</div>
+        </div>
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleUserMenu()"><i class="fas fa-ellipsis-v"></i> </button>
+            <div class="user-menu" id="userMenu">
+                <div class="profile-summary"><div class="avatar menu-avatar" id="menuAvatar"><img src="" alt="avatar"></div><div id="welcomeMenu" style="font-weight: 600; margin-top: 5px;">أهلاً يا [اسم الطالب]</div> </div>
+                <hr><a href="results.html" class="menu-item"><i class="fas fa-chart-line"></i> درجاتي</a><a href="profile.html?action=changePass" class="menu-item"><i class="fas fa-lock"></i> تغيير كلمة السر</a><a href="profile.html?action=changeAvatar" class="menu-item"><i class="fas fa-image"></i> تغيير صورة البروفايل</a><a href="#" class="menu-item logout-link" onclick="confirmLogout(event)"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sidebar">
+        <a href="index.html">الرئيسية</a>
+        <a href="notes.html">ملازم وملاحظات</a>
+        <a href="videos.html">شروحات فيديو</a>
+        <a href="exams.html" class="active">الاختبارات والواجبات</a>
+        <a href="schedule.html">الجدول الدراسي</a>
+        <a href="teachers.html">المدرسون</a>
+        <a href="leaders.html">لوحة الشرف</a>
+    </nav>
+
+    <main class="content">
+        <div class="teacher-info">
+            <div class="teacher-info-avatar">
+                <img src="placeholder-avatar.png" alt="صورة مس جهاد المصري">
+            </div>
+            <div>
+                <h2>الاختبارات ومواعيد السنتر للكيمياء</h2>
+                <p>مقدمة من مس جهاد المصري لطلاب الصف <span id="currentYear">الثالث الثانوي</span>.</p>
+            </div>
+        </div>
+        
+        <section class="exam-section-grid"> 
+            
+            <div class="exam-card">
+                <i class="fas fa-pencil-alt fa-3x" style="color: #ffc107; margin-bottom: 10px;"></i>
+                <h3>واجب/اختبار الأسبوع</h3>
+                <p>اختبار قصير يقيس فهمك للدرس الأخير. يجب حله قبل الحصة القادمة.</p>
+                <a href="#" class="exam-link" onclick="alert('سيتم توجيهك الآن لصفحة الاختبار! (هذا مجرد تنبيه مؤقت)')">ابدأ اختبار الأسبوع (مؤقت)</a>
+            </div>
+
+            <div class="exam-card">
+                <i class="fas fa-clipboard-list fa-3x" style="color: #dc3545; margin-bottom: 10px;"></i>
+                <h3>امتحان الشهر الشامل</h3>
+                <p>اختبار شامل على الباب كاملاً. مهم جداً لتقييم مستواك.</p>
+                <a href="#" class="exam-link" onclick="alert('سيتم توجيهك الآن لصفحة الاختبار! (هذا مجرد تنبيه مؤقت)')" style="background-color: #dc3545;">ابدأ امتحان الشهر (مؤقت)</a>
+            </div>
+
+            <div class="exam-card">
+                <i class="fas fa-clock fa-3x" style="color: #28a745; margin-bottom: 10px;"></i>
+                <h3>مواعيد امتحانات السنتر</h3>
+                <p>جدول مواعيد اختبارات المجموعات في سنتر Future Center.</p>
+                
+                <ul class="schedule-list" id="centerSchedule">
+                    </ul>
+            </div>
+
+        </section>
+    </main>
+    
+    <div class="study-assistant" id="studyAssistant">
+        <div class="assistant-bubble" id="assistantBubble">ابدأ يومك بتحديد أهداف صغيرة قابلة للتحقيق! 🚀</div>
+        <div class="assistant-icon" onclick="showNewTip()"><i class="fas fa-robot"></i></div>
+    </div>
+    <div id="logoutModal" class="modal">
+        <div class="modal-content"><p>هل أنت متأكد أنك تريد تسجيل الخروج؟</p><div class="modal-actions"><button id="confirmLogoutBtn" class="action-btn confirm-btn">نعم</button><button id="cancelLogoutBtn" class="action-btn cancel-btn">لا</button></div></div>
+    </div>
+
+
+    <script>
+        
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        };
+
+        // ********************************************************
+        // بيانات مواعيد السنتر (يمكنك تعديلها لاحقاً)
+        // ********************************************************
+        const centerSchedules = {
+            third: [
+                { day: "الأحد", exam: "الباب الأول (العناصر الانتقالية)", time: "1:00م - 2:00م" },
+                { day: "الثلاثاء", exam: "الباب الثاني (التحليل الكيميائي)", time: "5:00م - 6:00م" },
+                { day: "الخميس", exam: "اختبار شامل على ما سبق", time: "10:00ص - 11:00ص" }
+            ],
+            second: [
+                { day: "السبت", exam: "الباب الأول (الروابط)", time: "4:00م - 5:00م" },
+                { day: "الأربعاء", exam: "الباب الثاني (الاتزان الكيميائي)", time: "7:00م - 8:00م" }
+            ],
+            first: [
+                { day: "الإثنين", exam: "اختبار الفصل الأول", time: "3:00م - 4:00م" },
+                { day: "الجمعة", exam: "اختبار نهاية الشهر", time: "1:00م - 2:00م" }
+            ]
+        };
+
+        // ********************************************************
+        // دالة لعرض المواعيد حسب السنة المختارة
+        // ********************************************************
+        function displaySchedule() {
+            const yearParam = getUrlParameter('year') || 'third'; // افتراضياً ثالثة ثانوي
+            const schedules = centerSchedules[yearParam];
+            const scheduleList = document.getElementById('centerSchedule');
+            const yearName = yearParam === 'first' ? 'الأول الثانوي' : yearParam === 'second' ? 'الثاني الثانوي' : 'الثالث الثانوي';
+            
+            document.getElementById('currentYear').textContent = yearName;
+
+            scheduleList.innerHTML = '';
+            if (schedules) {
+                schedules.forEach(schedule => {
+                    const li = document.createElement('li');
+                    li.classList.add('schedule-item');
+                    li.innerHTML = `
+                        <strong>يوم ${schedule.day}:</strong> امتحان على ${schedule.exam}
+                        <span>المعاد المحدد: ${schedule.time}</span>
+                    `;
+                    scheduleList.appendChild(li);
+                });
+            } else {
+                 scheduleList.innerHTML = `<p style="color: var(--text-muted);">لا توجد مواعيد سنتر محددة حاليًا لهذا الصف.</p>`;
+            }
+        }
+
+        // ... [بقية دوال JavaScript المشتركة] ...
+        function loadUserData() {
+            const currentUserData = localStorage.getItem('currentUser');
+            if (!currentUserData) {
+                window.location.href = 'login.html';
+                return;
+            }
+            const user = JSON.parse(currentUserData);
+            document.getElementById('welcomeMenu').textContent = "أهلاً يا " + user.name;
+        }
+        function toggleUserMenu() {
+            var menu = document.getElementById('userMenu');
+            menu.classList.toggle('active');
+        }
+        function confirmLogout(event) {
+            event.preventDefault(); 
+            document.getElementById('logoutModal').classList.add('visible');
+        }
+        document.getElementById('cancelLogoutBtn').addEventListener('click', function() {
+            document.getElementById('logoutModal').classList.remove('visible');
+        });
+        document.getElementById('confirmLogoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('currentUser'); 
+            window.location.href = 'login.html'; 
+        });
+        const tips = ["لا تؤجل مذاكرة اليوم إلى الغد، التراكم هو العدو الأول! ⏱️","خذ فترات راحة قصيرة كل 45 دقيقة لتنشيط عقلك. ☕","النوم الجيد هو مفتاح التركيز، لا تستهن به أبداً. 😴","جرب طريقة بومودورو: 25 دقيقة مذاكرة، 5 دقائق راحة. 📝","قم بمراجعة سريعة قبل النوم لترسيخ المعلومات. 🌙"];
+        let currentTipIndex = 0;
+        const bubble = document.getElementById('assistantBubble');
+        function showNewTip() {
+            currentTipIndex = (currentTipIndex + 1) % tips.length;
+            bubble.textContent = tips[currentTipIndex];
+            bubble.classList.remove('visible');
+            setTimeout(() => {
+                bubble.classList.add('visible');
+            }, 50);
+        }
+        
+        window.onload = function() {
+            loadUserData(); 
+            displaySchedule();
+            bubble.classList.add('visible');
+            setInterval(showNewTip, 10000); 
+        };
+    </script>
+</body>
+</html>

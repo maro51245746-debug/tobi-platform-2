@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملازم مس جهاد المصري - توبي</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        /* تنسيقات عرض الملازم والملاحظات */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .note-card {
+            background-color: var(--surface-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .note-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(157, 0, 255, 0.4);
+        }
+
+        .note-image-container {
+            width: 100%;
+            height: 200px; /* حجم موحد للصورة */
+            overflow: hidden;
+            border-bottom: 2px solid var(--neon-purple);
+        }
+
+        .note-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* لضمان ملء الصورة للحاوية */
+        }
+
+        .note-details {
+            padding: 15px;
+        }
+
+        .note-details h3 {
+            color: var(--text-light);
+            margin-bottom: 5px;
+            font-size: 1.2em;
+        }
+
+        .note-description {
+            color: var(--text-muted);
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            min-height: 40px; /* لتجنب اختلاف ارتفاع البطاقات */
+        }
+
+        .note-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .note-price {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #28a745; /* لون أخضر للسعر */
+        }
+
+        .info-btn {
+            background-color: var(--neon-purple);
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .info-btn:hover {
+            opacity: 0.9;
+        }
+        
+        /* تنسيقات المودال الخاصة بمعلومات الحجز */
+        .modal-details {
+            text-align: right;
+            line-height: 1.8;
+            font-size: 1em;
+            color: var(--text-muted);
+        }
+
+        .modal-details strong {
+            color: var(--neon-purple);
+            margin-left: 5px;
+        }
+
+        .teacher-info {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(157, 0, 255, 0.4);
+        }
+        
+        .teacher-info-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-left: 20px;
+            border: 3px solid var(--neon-purple);
+        }
+        
+        .teacher-info-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .teacher-info h2 {
+            margin: 0;
+            color: var(--neon-purple);
+            text-shadow: var(--neon-glow);
+        }
+        
+        .teacher-info p {
+            color: var(--text-muted);
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="brand">
+            <h1 class="hidden-brand">منصة توبي التعليمية الشاملة</h1> 
+            <div class="muted">بالتعاون مع مس جهاد المصري وسنتر فيوتشر</div>
+        </div>
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleUserMenu()"><i class="fas fa-ellipsis-v"></i> </button>
+            <div class="user-menu" id="userMenu">
+                <div class="profile-summary"><div class="avatar menu-avatar" id="menuAvatar"><img src="" alt="avatar"></div><div id="welcomeMenu" style="font-weight: 600; margin-top: 5px;">أهلاً يا [اسم الطالب]</div> </div>
+                <hr><a href="results.html" class="menu-item"><i class="fas fa-chart-line"></i> درجاتي</a><a href="profile.html?action=changePass" class="menu-item"><i class="fas fa-lock"></i> تغيير كلمة السر</a><a href="profile.html?action=changeAvatar" class="menu-item"><i class="fas fa-image"></i> تغيير صورة البروفايل</a><a href="#" class="menu-item logout-link" onclick="confirmLogout(event)"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sidebar">
+        <a href="index.html">الرئيسية</a>
+        <a href="notes.html" class="active">ملازم وملاحظات</a>
+        <a href="videos.html">شروحات فيديو</a>
+        <a href="exams.html">الاختبارات</a>
+        <a href="schedule.html">الجدول الدراسي</a>
+        <a href="teachers.html">المدرسون</a>
+        <a href="leaders.html">لوحة الشرف</a>
+    </nav>
+
+    <main class="content">
+        <div class="teacher-info">
+            <div class="teacher-info-avatar">
+                <img src="placeholder-avatar.png" alt="صورة مس جهاد المصري">
+            </div>
+            <div>
+                <h2>ملازم ومذكرات مس جهاد المصري للكيمياء</h2>
+                <p>تجد هنا جميع الملازم الخاصة بالشهر أو الباب الدراسي.</p>
+            </div>
+        </div>
+        
+        <section class="notes-grid"> 
+            
+            <div class="note-card">
+                <div class="note-image-container">
+                    <img src="note-placeholder-1.jpg" alt="صورة مذكرة الباب الأول">
+                </div>
+                <div class="note-details">
+                    <h3>مذكرة الباب الأول: العناصر الانتقالية</h3>
+                    <p class="note-description">مذكرة شاملة لجميع أجزاء الباب الأول: الخصائص، الاستخدامات، والتدريبات الهامة. ملونة بجودة طباعة عالية.</p>
+                </div>
+                <div class="note-footer">
+                    <span class="note-price">75.00 ج.م</span>
+                    <button class="info-btn" onclick="showBookingInfo('Future Center', 'شارع رئيسي بجوار مكتبة نور', '10:00 صباحاً', '08:00 مساءً')">
+                        أماكن الحجز
+                    </button>
+                </div>
+            </div>
+
+            <div class="note-card">
+                <div class="note-image-container">
+                    <img src="note-placeholder-2.jpg" alt="صورة مذكرة المراجعة النهائية">
+                </div>
+                <div class="note-details">
+                    <h3>ملزمة المراجعة النهائية الشاملة</h3>
+                    <p class="note-description">تتضمن أهم 500 سؤال متوقع على المنهج بالكامل، مع إجابات نموذجية وطريقة حل الخطوات الصعبة.</p>
+                </div>
+                <div class="note-footer">
+                    <span class="note-price">120.00 ج.م</span>
+                    <button class="info-btn" onclick="showBookingInfo('Future Center', 'شارع رئيسي بجوار مكتبة نور', '10:00 صباحاً', '08:00 مساءً')">
+                        أماكن الحجز
+                    </button>
+                </div>
+            </div>
+            
+            <div class="note-card">
+                <div class="note-image-container">
+                    <img src="note-placeholder-3.jpg" alt="صورة ملزمة الواجبات">
+                </div>
+                <div class="note-details">
+                    <h3>ملزمة الواجبات الأسبوعية والتدريب</h3>
+                    <p class="note-description">ملزمة تدريب إضافية لتمارين إضافية على كل درس، للتأكد من فهمك للمادة بالكامل.</p>
+                </div>
+                <div class="note-footer">
+                    <span class="note-price">50.00 ج.م</span>
+                    <button class="info-btn" onclick="showBookingInfo('Future Center', 'شارع رئيسي بجوار مكتبة نور', '10:00 صباحاً', '08:00 مساءً')">
+                        أماكن الحجز
+                    </button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+    
+    <div class="study-assistant" id="studyAssistant">
+        <div class="assistant-bubble" id="assistantBubble">ابدأ يومك بتحديد أهداف صغيرة قابلة للتحقيق! 🚀</div>
+        <div class="assistant-icon" onclick="showNewTip()"><i class="fas fa-robot"></i></div>
+    </div>
+
+    <div id="logoutModal" class="modal">
+        <div class="modal-content"><p>هل أنت متأكد أنك تريد تسجيل الخروج؟</p><div class="modal-actions"><button id="confirmLogoutBtn" class="action-btn confirm-btn">نعم</button><button id="cancelLogoutBtn" class="action-btn cancel-btn">لا</button></div></div>
+    </div>
+    
+    <div id="bookingInfoModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:var(--neon-purple); margin-bottom: 15px;">معلومات حجز الملزمة</h3>
+            <div class="modal-details" id="bookingDetails">
+                </div>
+            <div class="modal-actions" style="margin-top: 25px;">
+                <button id="closeBookingModal" class="action-btn cancel-btn">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // ... [كود دوال loadUserData و toggleUserMenu و confirmLogout و showNewTip] ...
+        
+        // ********************************************************
+        // دالة عرض معلومات الحجز (جديدة)
+        // ********************************************************
+        function showBookingInfo(centerName, address, openTime, closeTime) {
+            const detailsElement = document.getElementById('bookingDetails');
+            detailsElement.innerHTML = `
+                <p><strong>السنتر المتاح:</strong> ${centerName}</p>
+                <p><strong>العنوان:</strong> ${address}</p>
+                <p><strong>ساعات العمل:</strong> من <strong>${openTime}</strong> حتى <strong>${closeTime}</strong></p>
+                <p style="margin-top: 15px; font-size: 0.9em;">* يمكنك التوجه للسنتر خلال ساعات العمل المذكورة للحجز والدفع.</p>
+            `;
+            document.getElementById('bookingInfoModal').classList.add('visible');
+        }
+
+        // إغلاق شاشة معلومات الحجز
+        document.getElementById('closeBookingModal').addEventListener('click', function() {
+            document.getElementById('bookingInfoModal').classList.remove('visible');
+        });
+        
+        // ********************************************************
+        // دالة تحميل بيانات المستخدم والتحقق من الدخول (مهمة جداً)
+        // ********************************************************
+        function loadUserData() {
+            const currentUserData = localStorage.getItem('currentUser');
+            if (!currentUserData) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const user = JSON.parse(currentUserData);
+            document.getElementById('welcomeMenu').textContent = "أهلاً يا " + user.name;
+        }
+
+        // دوال القائمة المنسدلة 
+        function toggleUserMenu() {
+            var menu = document.getElementById('userMenu');
+            menu.classList.toggle('active');
+        }
+
+        // دالة عرض الشاشة المنبثقة للخروج
+        function confirmLogout(event) {
+            event.preventDefault(); 
+            document.getElementById('logoutModal').classList.add('visible');
+        }
+
+        // إخفاء الشاشة المنبثقة
+        document.getElementById('cancelLogoutBtn').addEventListener('click', function() {
+            document.getElementById('logoutModal').classList.remove('visible');
+        });
+
+        // الانتقال لصفحة تسجيل الدخول ومسح الجلسة
+        document.getElementById('confirmLogoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('currentUser'); 
+            window.location.href = 'login.html'; 
+        });
+        
+        // دوال البوت
+        const tips = ["لا تؤجل مذاكرة اليوم إلى الغد، التراكم هو العدو الأول! ⏱️","خذ فترات راحة قصيرة كل 45 دقيقة لتنشيط عقلك. ☕","النوم الجيد هو مفتاح التركيز، لا تستهن به أبداً. 😴","جرب طريقة بومودورو: 25 دقيقة مذاكرة، 5 دقائق راحة. 📝","قم بمراجعة سريعة قبل النوم لترسيخ المعلومات. 🌙"];
+        let currentTipIndex = 0;
+        const bubble = document.getElementById('assistantBubble');
+        
+        function showNewTip() {
+            currentTipIndex = (currentTipIndex + 1) % tips.length;
+            bubble.textContent = tips[currentTipIndex];
+            bubble.classList.remove('visible');
+            setTimeout(() => {
+                bubble.classList.add('visible');
+            }, 50);
+        }
+        
+        window.onload = function() {
+            loadUserData(); 
+            bubble.classList.add('visible');
+            setInterval(showNewTip, 10000); 
+        };
+    </script>
+</body>
+</html>

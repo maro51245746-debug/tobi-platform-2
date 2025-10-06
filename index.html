@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة توبي التعليمية</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        /* تخطيط الشبكة للروابط السريعة */
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 30px 0;
+        }
+
+        /* بطاقة الرابط السريع */
+        .quick-link-card {
+            display: block;
+            background-color: var(--surface-dark);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-light);
+            border: 1px solid var(--neon-purple);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .quick-link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px var(--neon-purple);
+            background-color: rgba(157, 0, 255, 0.1);
+        }
+
+        .card-icon {
+            font-size: 3em;
+            color: var(--neon-purple);
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px var(--neon-purple);
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .card-subtitle {
+            font-size: 0.85em;
+            color: var(--text-muted);
+        }
+
+        /* قسم الإعلانات والمهام (إذا كان موجوداً) */
+        .announcements-section {
+            background-color: var(--surface-dark);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .announcements-section h3 {
+            border-bottom: 2px solid var(--neon-purple);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            color: var(--neon-purple);
+        }
+        
+        .announcement-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--text-muted);
+            font-size: 1em;
+        }
+        
+        .announcement-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="brand">
+            <h1 class="hidden-brand">منصة توبي التعليمية الشاملة</h1> 
+            <div class="muted">بالتعاون مع مس جهاد المصري وسنتر فيوتشر</div>
+        </div>
+        
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleUserMenu()"><i class="fas fa-ellipsis-v"></i> </button>
+            <div class="user-menu" id="userMenu">
+                <div class="profile-summary">
+                    <div class="avatar menu-avatar" id="menuAvatar"><img src="placeholder-avatar.png" alt="avatar"></div>
+                    <div id="welcomeMenu" style="font-weight: 600; margin-top: 5px;">أهلاً يا [اسم الطالب]</div>
+                </div>
+                <hr>
+                <a href="results.html" class="menu-item"><i class="fas fa-chart-line"></i> درجاتي</a>
+                <a href="profile.html?action=changePass" class="menu-item"><i class="fas fa-lock"></i> تغيير كلمة السر</a>
+                <a href="profile.html?action=changeAvatar" class="menu-item"><i class="fas fa-image"></i> تغيير صورة البروفايل</a>
+                <a href="#" class="menu-item logout-link" onclick="confirmLogout(event)"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sidebar">
+        <a href="index.html" class="active">الرئيسية</a>
+        <a href="notes.html">ملازم وملاحظات</a>
+        <a href="videos.html">شروحات فيديو</a>
+        <a href="exams.html">الاختبارات والواجبات</a>
+        <a href="teachers.html">تواصل مع المدرسين</a>
+        <a href="leaders.html">لوحة الشرف</a>
+    </nav>
+
+    <main class="content">
+        <h2>أهلاً بك في منصة توبي التعليمية</h2>
+        <p class="muted">ابدأ يومك الدراسي بالانتقال السريع إلى القسم الذي تحتاجه.</p>
+        
+        <section class="quick-links-grid"> 
+            
+            <a href="notes.html" class="quick-link-card">
+                <div class="card-icon"><i class="fas fa-book"></i></div>
+                <div class="card-title">ملازم وملاحظات</div>
+                <div class="card-subtitle">حمل الملازم وتابع الملاحظات الهامة.</div>
+            </a>
+            
+            <a href="videos.html" class="quick-link-card">
+                <div class="card-icon"><i class="fas fa-video"></i></div>
+                <div class="card-title">شروحات فيديو</div>
+                <div class="card-subtitle">شاهد أحدث الشروحات والدروس.</div>
+            </a>
+            
+            <a href="exams.html" class="quick-link-card">
+                <div class="card-icon"><i class="fas fa-edit"></i></div>
+                <div class="card-title">الاختبارات والواجبات</div>
+                <div class="card-subtitle">ابدأ اختبارك وحمل الواجبات الآن.</div>
+            </a>
+            
+            <a href="teachers.html" class="quick-link-card">
+                <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <div class="card-title">تواصل مع المدرسين</div>
+                <div class="card-subtitle">أرقام التواصل ومجموعات الدعم.</div>
+            </a>
+            
+            <a href="leaders.html" class="quick-link-card">
+                <div class="card-icon"><i class="fas fa-medal"></i></div>
+                <div class="card-title">لوحة الشرف</div>
+                <div class="card-subtitle">شاهد أعلى الدرجات وأسماء المتميزين.</div>
+            </a>
+            
+        </section>
+
+        <section class="announcements-section">
+            <h3><i class="fas fa-bullhorn"></i> آخر الإعلانات</h3>
+            <div class="announcement-item">📣 بدأ التسجيل في المراجعة النهائية للصف الثالث الثانوي، احجز مقعدك فوراً.</div>
+            <div class="announcement-item">📝 موعد الاختبار الشامل في الكيمياء يوم الأربعاء القادم.</div>
+            <div class="announcement-item">📢 تحديث جديد للملازم تم إضافته لقسم الملاحظات.</div>
+        </section>
+    </main>
+    
+    <div class="study-assistant" id="studyAssistant">
+        <div class="assistant-bubble" id="assistantBubble">ابدأ يومك بتحديد أهداف صغيرة قابلة للتحقيق! 🚀</div>
+        <div class="assistant-icon" onclick="showNewTip()"><i class="fas fa-robot"></i></div>
+    </div>
+    <div id="logoutModal" class="modal">
+        <div class="modal-content"><p>هل أنت متأكد أنك تريد تسجيل الخروج؟</p><div class="modal-actions"><button id="confirmLogoutBtn" class="action-btn confirm-btn">نعم</button><button id="cancelLogoutBtn" class="action-btn cancel-btn">لا</button></div></div>
+    </div>
+
+    <script>
+        // ********************************************************
+        // دوال الإدارة والتحقق من المستخدم
+        // ********************************************************
+        function loadUserData() {
+            const currentUserData = localStorage.getItem('currentUser');
+            if (!currentUserData) {
+                // توجيه لصفحة تسجيل الدخول إذا لم يتم العثور على بيانات
+                window.location.href = 'login.html';
+                return;
+            }
+            const user = JSON.parse(currentUserData);
+            // عرض اسم المستخدم في القائمة المنسدلة
+            document.getElementById('welcomeMenu').textContent = "أهلاً يا " + user.name;
+        }
+
+        function toggleUserMenu() {
+            var menu = document.getElementById('userMenu');
+            menu.classList.toggle('active');
+        }
+
+        // دالة عرض الشاشة المنبثقة للخروج
+        function confirmLogout(event) {
+            event.preventDefault(); 
+            document.getElementById('logoutModal').classList.add('visible');
+        }
+
+        // إخفاء الشاشة المنبثقة
+        document.getElementById('cancelLogoutBtn').addEventListener('click', function() {
+            document.getElementById('logoutModal').classList.remove('visible');
+        });
+
+        // الانتقال لصفحة تسجيل الدخول ومسح الجلسة
+        document.getElementById('confirmLogoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('currentUser'); // مسح بيانات المستخدم
+            window.location.href = 'login.html'; // التوجيه لصفحة الدخول
+        });
+
+
+        // ********************************************************
+        // دوال المساعد (البوت)
+        // ********************************************************
+        const tips = ["لا تؤجل مذاكرة اليوم إلى الغد، التراكم هو العدو الأول! ⏱️","خذ فترات راحة قصيرة كل 45 دقيقة لتنشيط عقلك. ☕","النوم الجيد هو مفتاح التركيز، لا تستهن به أبداً. 😴","جرب طريقة بومودورو: 25 دقيقة مذاكرة، 5 دقائق راحة. 📝","قم بمراجعة سريعة قبل النوم لترسيخ المعلومات. 🌙"];
+        let currentTipIndex = 0;
+        const bubble = document.getElementById('assistantBubble');
+        
+        function showNewTip() {
+            currentTipIndex = (currentTipIndex + 1) % tips.length;
+            bubble.textContent = tips[currentTipIndex];
+            bubble.classList.remove('visible');
+            setTimeout(() => {
+                bubble.classList.add('visible');
+            }, 50);
+        }
+        
+        // عند تحميل الصفحة
+        window.onload = function() {
+            loadUserData(); // تحميل بيانات المستخدم والتحقق من الجلسة
+            bubble.classList.add('visible');
+            setInterval(showNewTip, 10000); // تغيير النصيحة كل 10 ثوان
+        };
+    </script>
+</body>
+</html>

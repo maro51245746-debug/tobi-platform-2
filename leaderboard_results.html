@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">لوحة الشرف - توبي</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        .leaderboard-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: var(--surface-dark);
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(255, 193, 7, 0.4);
+            text-align: center;
+        }
+
+        .leaderboard-header {
+            color: #ffc107;
+            text-shadow: var(--neon-glow-sm);
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+
+        .leaderboard-info {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            border-bottom: 1px solid rgba(255, 193, 7, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .leader-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .leader-item:hover {
+            transform: scale(1.01);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .leader-name-rank {
+            display: flex;
+            align-items: center;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .rank-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            color: black;
+            font-size: 1.1em;
+        }
+
+        /* تنسيق المراكز الأولى */
+        .rank-1 .rank-icon { background-color: gold; }
+        .rank-2 .rank-icon { background-color: silver; }
+        .rank-3 .rank-icon { background-color: #cd7f32; /* Bronze */ }
+
+        .leader-score {
+            font-size: 1.5em;
+            color: #28a745; /* لون الدرجة */
+            font-weight: bolder;
+        }
+        
+        .score-total {
+            color: var(--text-muted);
+            font-size: 0.7em;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="brand">
+            <h1 class="hidden-brand">منصة توبي التعليمية الشاملة</h1> 
+            <div class="muted">بالتعاون مع مس جهاد المصري وسنتر فيوتشر</div>
+        </div>
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleUserMenu()"><i class="fas fa-ellipsis-v"></i> </button>
+            <div class="user-menu" id="userMenu">
+                <div class="profile-summary"><div class="avatar menu-avatar" id="menuAvatar"><img src="" alt="avatar"></div><div id="welcomeMenu" style="font-weight: 600; margin-top: 5px;">أهلاً يا [اسم الطالب]</div> </div>
+                <hr><a href="results.html" class="menu-item"><i class="fas fa-chart-line"></i> درجاتي</a><a href="profile.html?action=changePass" class="menu-item"><i class="fas fa-lock"></i> تغيير كلمة السر</a><a href="profile.html?action=changeAvatar" class="menu-item"><i class="fas fa-image"></i> تغيير صورة البروفايل</a><a href="#" class="menu-item logout-link" onclick="confirmLogout(event)"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sidebar">
+        <a href="index.html">الرئيسية</a>
+        <a href="notes.html">ملازم وملاحظات</a>
+        <a href="videos.html">شروحات فيديو</a>
+        <a href="exams.html">الاختبارات والواجبات</a>
+        <a href="schedule.html">الجدول الدراسي</a>
+        <a href="teachers.html">المدرسون</a>
+        <a href="leaders.html" class="active">لوحة الشرف</a>
+    </nav>
+
+    <main class="content">
+        <div class="leaderboard-container">
+            <h2 class="leaderboard-header"><i class="fas fa-trophy"></i> لوحة الشرف</h2>
+            <p class="leaderboard-info" id="infoText">أعلى الدرجات في مادة ... للصف ... مع ...</p>
+            
+            <div id="leaderboardList">
+                </div>
+
+        </div>
+    </main>
+    
+    <div class="study-assistant" id="studyAssistant">
+        <div class="assistant-bubble" id="assistantBubble">ابدأ يومك بتحديد أهداف صغيرة قابلة للتحقيق! 🚀</div>
+        <div class="assistant-icon" onclick="showNewTip()"><i class="fas fa-robot"></i></div>
+    </div>
+    <div id="logoutModal" class="modal">
+        <div class="modal-content"><p>هل أنت متأكد أنك تريد تسجيل الخروج؟</p><div class="modal-actions"><button id="confirmLogoutBtn" class="action-btn confirm-btn">نعم</button><button id="cancelLogoutBtn" class="action-btn cancel-btn">لا</button></div></div>
+    </div>
+
+    <script>
+        const subjectNames = { chemistry: "الكيمياء", physics: "الفيزياء", biology: "الأحياء" };
+        const teacherNames = { gehad_elmasry: "مس جهاد المصري", ahmed_fawzy: "أ. أحمد فوزي", saeed_shazly: "أ. سعيد الشاذلي" };
+        const yearNames = { first: "الأول الثانوي", second: "الثاني الثانوي", third: "الثالث الثانوي" };
+
+        // ********************************************************
+        // البيانات القابلة للتعديل (التي ستغيرها لاحقاً)
+        // هذا هو الهيكل الذي يجب أن تعدله لإدخال النتائج:
+        // ********************************************************
+        const leaderboardData = {
+            // مفتاح البيانات = [السنة]_[المادة]_[المدرس]
+            'third_chemistry_gehad_elmasry': [
+                { name: "علياء محمد", score: 50, outOf: 50 },
+                { name: "يوسف خالد", score: 50, outOf: 50 },
+                { name: "مريم أحمد", score: 49, outOf: 50 },
+                { name: "خالد سعيد", score: 48, outOf: 50 },
+                { name: "فاطمة عمرو", score: 47, outOf: 50 }
+            ],
+            'second_physics_ahmed_fawzy': [
+                { name: "محمد السيد", score: 98, outOf: 100 },
+                { name: "سارة جمال", score: 95, outOf: 100 },
+                { name: "أنس إبراهيم", score: 93, outOf: 100 }
+            ]
+            // أضف المزيد من المدرسين والمراحل هنا
+        };
+
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        };
+
+        // دالة عرض لوحة الشرف
+        function displayLeaderboard() {
+            const yearId = getUrlParameter('year');
+            const subjectId = getUrlParameter('subject');
+            const teacherId = getUrlParameter('teacher');
+            
+            const dataKey = `${yearId}_${subjectId}_${teacherId}`;
+            const results = leaderboardData[dataKey];
+            const leaderboardList = document.getElementById('leaderboardList');
+            const infoText = document.getElementById('infoText');
+            
+            // تحديث شريط المعلومات
+            const yearName = yearNames[yearId] || 'الصف المحدد';
+            const subjectName = subjectNames[subjectId] || 'المادة المحددة';
+            const teacherName = teacherNames[teacherId] || 'المدرس المحدد';
+
+            infoText.textContent = `أعلى الدرجات في مادة ${subjectName} للصف ${yearName} مع ${teacherName}.`;
+
+            leaderboardList.innerHTML = ''; 
+
+            if (!results || results.length === 0) {
+                leaderboardList.innerHTML = `<p style="color: var(--text-muted); margin-top: 50px;">عفواً، لا توجد نتائج لعرضها في لوحة الشرف حالياً لهذه المجموعة. كن أنت القائد التالي! 🚀</p>`;
+                return;
+            }
+
+            // عرض أعلى 5 طلاب
+            results.slice(0, 5).forEach((item, index) => {
+                const rank = index + 1;
+                const leaderItem = document.createElement('div');
+                leaderItem.classList.add('leader-item', `rank-${rank}`);
+                
+                leaderItem.innerHTML = `
+                    <div class="leader-name-rank">
+                        <div class="rank-icon">${rank}</div>
+                        <span>${item.name}</span>
+                    </div>
+                    <div class="leader-score">
+                        ${item.score} <span class="score-total">/ ${item.outOf}</span>
+                    </div>
+                `;
+                leaderboardList.appendChild(leaderItem);
+            });
+        }
+        
+        // [كود دوال loadUserData و toggleUserMenu و confirmLogout و showNewTip بالكامل هنا]
+        
+        window.onload = function() {
+            // [يجب وضع دوال loadUserData و toggleUserMenu و confirmLogout بالكامل هنا]
+            loadUserData(); 
+            displayLeaderboard();
+            bubble.classList.add('visible');
+            setInterval(showNewTip, 10000); 
+        };
+        
+        // الدوال الكاملة (لتجنب الخطأ)
+        function loadUserData() {
+            const currentUserData = localStorage.getItem('currentUser');
+            if (!currentUserData) {
+                window.location.href = 'login.html';
+                return;
+            }
+            const user = JSON.parse(currentUserData);
+            document.getElementById('welcomeMenu').textContent = "أهلاً يا " + user.name;
+        }
+        function toggleUserMenu() {
+            var menu = document.getElementById('userMenu');
+            menu.classList.toggle('active');
+        }
+        function confirmLogout(event) {
+            event.preventDefault(); 
+            document.getElementById('logoutModal').classList.add('visible');
+        }
+        document.getElementById('cancelLogoutBtn').addEventListener('click', function() {
+            document.getElementById('logoutModal').classList.remove('visible');
+        });
+        document.getElementById('confirmLogoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('currentUser'); 
+            window.location.href = 'login.html'; 
+        });
+        const tips = ["لا تؤجل مذاكرة اليوم إلى الغد، التراكم هو العدو الأول! ⏱️","خذ فترات راحة قصيرة كل 45 دقيقة لتنشيط عقلك. ☕","النوم الجيد هو مفتاح التركيز، لا تستهن به أبداً. 😴","جرب طريقة بومودورو: 25 دقيقة مذاكرة، 5 دقائق راحة. 📝","قم بمراجعة سريعة قبل النوم لترسيخ المعلومات. 🌙"];
+        let currentTipIndex = 0;
+        const bubble = document.getElementById('assistantBubble');
+        function showNewTip() {
+            currentTipIndex = (currentTipIndex + 1) % tips.length;
+            bubble.textContent = tips[currentTipIndex];
+            bubble.classList.remove('visible');
+            setTimeout(() => {
+                bubble.classList.add('visible');
+            }, 50);
+        }
+    </script>
+</body>
+</html>

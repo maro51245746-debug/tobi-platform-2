@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - منصة توبي</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        body {
+            padding: 0; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-container { 
+            background-color: var(--surface-dark);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(157, 0, 255, 0.4); 
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid var(--neon-purple);
+        }
+
+        .login-container h1 {
+            color: var(--neon-purple);
+            text-shadow: var(--neon-glow);
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .login-container .muted {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(157, 0, 255, 0.5);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1em;
+            text-align: right;
+            transition: border-color 0.3s;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 5px rgba(157, 0, 255, 0.7);
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745; 
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(40, 167, 69, 0.7);
+            transition: opacity 0.3s;
+        }
+        
+        .signup-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .login-link {
+            display: block;
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: var(--neon-purple);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>إنشاء حساب جديد</h1>
+        <div class="muted">املأ البيانات المطلوبة لتبدأ الدراسة</div>
+
+        <form class="login-form" id="signupForm" onsubmit="handleSignup(event)">
+            <input type="text" id="signupName" placeholder="الاسم بالكامل" required>
+            <input type="tel" id="signupPhone" placeholder="رقم الهاتف (للتواصل والتحقق)" required>
+            <input type="password" id="signupPassword" placeholder="كلمة المرور" required>
+            <input type="password" id="confirmPassword" placeholder="تأكيد كلمة المرور" required>
+            <button type="submit" class="signup-btn">تسجيل وحفظ الحساب</button>
+        </form>
+        
+        <a href="login.html" class="login-link">لديك حساب بالفعل؟ تسجيل الدخول</a>
+    </div>
+
+    <script>
+        function handleSignup(event) {
+            event.preventDefault(); 
+
+            const name = document.getElementById('signupName').value;
+            const phone = document.getElementById('signupPhone').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPass) {
+                alert("كلمة المرور وتأكيدها غير متطابقين!");
+                return;
+            }
+
+            let accounts = JSON.parse(localStorage.getItem('userAccounts')) || {};
+
+            if (accounts[phone]) {
+                alert("عفواً، هذا الرقم مسجل بالفعل. يرجى تسجيل الدخول!");
+                return;
+            }
+
+            accounts[phone] = {
+                name: name,
+                password: password,
+            };
+
+            localStorage.setItem('userAccounts', JSON.stringify(accounts));
+            
+            alert("تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.");
+            window.location.href = 'login.html'; 
+        }
+    </script>
+</body>
+</html>

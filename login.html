@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - منصة توبي</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        body {
+            /* إزالة المسافات الجانبية */
+            padding: 0; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-container {
+            background-color: var(--surface-dark);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(157, 0, 255, 0.4); 
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid var(--neon-purple);
+        }
+
+        .login-container h1 {
+            color: var(--neon-purple);
+            text-shadow: var(--neon-glow);
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .login-container .muted {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(157, 0, 255, 0.5);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1em;
+            text-align: right;
+            transition: border-color 0.3s;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 5px rgba(157, 0, 255, 0.7);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--neon-purple);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            box-shadow: var(--neon-glow);
+            transition: background-color 0.3s, opacity 0.3s;
+            margin-bottom: 15px;
+        }
+        
+        .login-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .signup-link {
+            display: block;
+            margin-top: 15px;
+            font-size: 1em;
+            color: var(--text-muted);
+            text-decoration: none;
+            border: 1px solid var(--neon-purple);
+            padding: 10px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .signup-link:hover {
+            background-color: rgba(157, 0, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>منصة توبي التعليمية الشاملة</h1>
+        <div class="muted">الرجاء إدخال بيانات الدخول</div>
+
+        <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
+            <input type="text" id="loginPhone" placeholder="رقم الهاتف" required>
+            <input type="password" id="loginPassword" placeholder="كلمة المرور" required>
+            <button type="submit" class="login-btn">تسجيل الدخول</button>
+        </form>
+        
+        <a href="signup.html" class="signup-link">إنشاء حساب جديد</a>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault(); 
+
+            const phone = document.getElementById('loginPhone').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // قراءة الحسابات المخزنة من localStorage
+            let accounts = JSON.parse(localStorage.getItem('userAccounts')) || {};
+
+            if (!accounts[phone]) {
+                alert("رقم الهاتف غير مسجل!");
+                return;
+            }
+
+            const user = accounts[phone];
+
+            if (user.password !== password) {
+                alert("كلمة المرور غير صحيحة!");
+                return;
+            }
+
+            // نجاح تسجيل الدخول!
+            localStorage.setItem('currentUser', JSON.stringify({
+                phone: phone,
+                name: user.name
+            }));
+            
+            // alert("تم تسجيل الدخول بنجاح! أهلاً بك " + user.name);
+            window.location.href = 'index.html'; // التوجيه للصفحة الرئيسية
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختيار المادة للاختبارات - توبي</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        /* [نفس تنسيقات الأزرار من الصفحات السابقة] */
+        .subject-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .subject-btn {
+            display: block;
+            background-color: var(--surface-dark);
+            border: 1px solid var(--text-muted);
+            border-radius: 10px;
+            padding: 25px 15px;
+            color: var(--text-light);
+            font-size: 1.1em;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .subject-btn i {
+            font-size: 2em;
+            color: var(--neon-purple);
+            margin-bottom: 10px;
+        }
+        
+        .subject-btn:hover {
+            transform: scale(1.05);
+            background-color: rgba(157, 0, 255, 0.1);
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 15px rgba(157, 0, 255, 0.5);
+        }
+        
+        .page-title {
+            color: var(--neon-purple);
+            text-shadow: var(--neon-glow);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="brand">
+            <h1 class="hidden-brand">منصة توبي التعليمية الشاملة</h1> 
+            <div class="muted">بالتعاون مع مس جهاد المصري وسنتر فيوتشر</div>
+        </div>
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleUserMenu()"><i class="fas fa-ellipsis-v"></i> </button>
+            <div class="user-menu" id="userMenu">
+                <div class="profile-summary"><div class="avatar menu-avatar" id="menuAvatar"><img src="" alt="avatar"></div><div id="welcomeMenu" style="font-weight: 600; margin-top: 5px;">أهلاً يا [اسم الطالب]</div> </div>
+                <hr><a href="results.html" class="menu-item"><i class="fas fa-chart-line"></i> درجاتي</a><a href="profile.html?action=changePass" class="menu-item"><i class="fas fa-lock"></i> تغيير كلمة السر</a><a href="profile.html?action=changeAvatar" class="menu-item"><i class="fas fa-image"></i> تغيير صورة البروفايل</a><a href="#" class="menu-item logout-link" onclick="confirmLogout(event)"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sidebar">
+        <a href="index.html">الرئيسية</a>
+        <a href="notes.html">ملازم وملاحظات</a>
+        <a href="videos.html">شروحات فيديو</a>
+        <a href="exams.html" class="active">الاختبارات والواجبات</a>
+        <a href="schedule.html">الجدول الدراسي</a>
+        <a href="teachers.html">المدرسون</a>
+        <a href="leaders.html">لوحة الشرف</a>
+    </nav>
+
+    <main class="content">
+        <h2 class="page-title" id="yearTitle">اختر المادة للصف ...</h2>
+        <p class="muted">اختر المادة للانتقال إلى قائمة المدرسين.</p>
+        
+        <section class="subject-selection-grid"> 
+            
+            <a href="select_teacher_exams.html?subject=chemistry" class="subject-btn">
+                <i class="fas fa-flask"></i> <span>كيمياء</span>
+            </a>
+            <a href="select_teacher_exams.html?subject=physics" class="subject-btn">
+                <i class="fas fa-atom"></i> <span>فيزياء</span>
+            </a>
+            <a href="select_teacher_exams.html?subject=biology" class="subject-btn">
+                <i class="fas fa-dna"></i> <span>أحياء</span>
+            </a>
+            <a href="select_teacher_exams.html?subject=arabic" class="subject-btn">
+                <i class="fas fa-feather-alt"></i> <span>لغة عربية</span>
+            </a>
+            <a href="select_teacher_exams.html?subject=english" class="subject-btn">
+                <i class="fas fa-globe"></i> <span>لغة إنجليزية</span>
+            </a>
+            <a href="select_teacher_exams.html?subject=math" class="subject-btn">
+                <i class="fas fa-calculator"></i> <span>رياضيات</span>
+            </a>
+            <a href="select_teacher_exams.html?subject=geography" class="subject-btn">
+                <i class="fas fa-map-marked-alt"></i> <span>جغرافيا</span>
+            </a>
+            <a href="select_teacher_exams.html?subject=history" class="subject-btn">
+                <i class="fas fa-landmark"></i> <span>تاريخ</span>
+            </a>
+            <a href="select_teacher_exams.html?subject=philosophy" class="subject-btn">
+                <i class="fas fa-brain"></i> <span>فلسفة ومنطق</span>
+            </a>
+
+        </section>
+    </main>
+    
+    <div class="study-assistant" id="studyAssistant">
+        <div class="assistant-bubble" id="assistantBubble">ابدأ يومك بتحديد أهداف صغيرة قابلة للتحقيق! 🚀</div>
+        <div class="assistant-icon" onclick="showNewTip()"><i class="fas fa-robot"></i></div>
+    </div>
+    <div id="logoutModal" class="modal">
+        <div class="modal-content"><p>هل أنت متأكد أنك تريد تسجيل الخروج؟</p><div class="modal-actions"><button id="confirmLogoutBtn" class="action-btn confirm-btn">نعم</button><button id="cancelLogoutBtn" class="action-btn cancel-btn">لا</button></div></div>
+    </div>
+
+    <script>
+        // دالة بسيطة لاستخراج المتغيرات من رابط الصفحة (URL)
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        };
+        
+        function updatePageTitle() {
+            const yearParam = getUrlParameter('year');
+            let yearName = "";
+            if (yearParam === 'first') yearName = "الأول الثانوي";
+            else if (yearParam === 'second') yearName = "الثاني الثانوي";
+            else if (yearParam === 'third') yearName = "الثالث الثانوي";
+            
+            document.getElementById('yearTitle').textContent = `اختر المادة للصف ${yearName}`;
+        }
+        
+        // ... [بقية دوال JavaScript المشتركة] ...
+        function loadUserData() {
+            const currentUserData = localStorage.getItem('currentUser');
+            if (!currentUserData) {
+                window.location.href = 'login.html';
+                return;
+            }
+            const user = JSON.parse(currentUserData);
+            document.getElementById('welcomeMenu').textContent = "أهلاً يا " + user.name;
+        }
+        function toggleUserMenu() {
+            var menu = document.getElementById('userMenu');
+            menu.classList.toggle('active');
+        }
+        function confirmLogout(event) {
+            event.preventDefault(); 
+            document.getElementById('logoutModal').classList.add('visible');
+        }
+        document.getElementById('cancelLogoutBtn').addEventListener('click', function() {
+            document.getElementById('logoutModal').classList.remove('visible');
+        });
+        document.getElementById('confirmLogoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('currentUser'); 
+            window.location.href = 'login.html'; 
+        });
+        const tips = ["لا تؤجل مذاكرة اليوم إلى الغد، التراكم هو العدو الأول! ⏱️","خذ فترات راحة قصيرة كل 45 دقيقة لتنشيط عقلك. ☕","النوم الجيد هو مفتاح التركيز، لا تستهن به أبداً. 😴","جرب طريقة بومودورو: 25 دقيقة مذاكرة، 5 دقائق راحة. 📝","قم بمراجعة سريعة قبل النوم لترسيخ المعلومات. 🌙"];
+        let currentTipIndex = 0;
+        const bubble = document.getElementById('assistantBubble');
+        function showNewTip() {
+            currentTipIndex = (currentTipIndex + 1) % tips.length;
+            bubble.textContent = tips[currentTipIndex];
+            bubble.classList.remove('visible');
+            setTimeout(() => {
+                bubble.classList.add('visible');
+            }, 50);
+        }
+        
+        window.onload = function() {
+            loadUserData(); 
+            updatePageTitle();
+            bubble.classList.add('visible');
+            setInterval(showNewTip, 10000); 
+        };
+    </script>
+</body>
+</html>

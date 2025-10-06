@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختر المجموعة - توبي</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        .selection-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: var(--surface-dark);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(157, 0, 255, 0.4);
+            text-align: right;
+        }
+
+        .selection-container h2 {
+            color: var(--neon-purple);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: var(--text-light);
+            font-size: 1.1em;
+        }
+
+        .select-field {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid var(--text-muted);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-size: 1em;
+            appearance: none; /* لإزالة السهم الافتراضي */
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M287%2069.9L146.2%20208.7L5.4%2069.9c-6.8-6.8-17.7-6.8-24.5%200c-6.8%206.8-6.8%2017.7%200%2024.5l133.4%20133.4c3.4%203.4%207.8%205.1%2012.2%205.1s8.8-1.7%2012.2-5.1l133.4-133.4c6.8-6.8%206.8-17.7%200-24.5c-6.7-6.8-17.7-6.8-24.5%200z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: right 10px top 50%;
+            background-size: 10px auto;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 30px;
+            background-color: var(--neon-purple);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="brand">
+            <h1 class="hidden-brand">منصة توبي التعليمية الشاملة</h1> 
+            <div class="muted">بالتعاون مع مس جهاد المصري وسنتر فيوتشر</div>
+        </div>
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleUserMenu()"><i class="fas fa-ellipsis-v"></i> </button>
+            <div class="user-menu" id="userMenu">
+                <div class="profile-summary"><div class="avatar menu-avatar" id="menuAvatar"><img src="" alt="avatar"></div><div id="welcomeMenu" style="font-weight: 600; margin-top: 5px;">أهلاً يا [اسم الطالب]</div> </div>
+                <hr><a href="results.html" class="menu-item"><i class="fas fa-chart-line"></i> درجاتي</a><a href="profile.html?action=changePass" class="menu-item"><i class="fas fa-lock"></i> تغيير كلمة السر</a><a href="profile.html?action=changeAvatar" class="menu-item"><i class="fas fa-image"></i> تغيير صورة البروفايل</a><a href="#" class="menu-item logout-link" onclick="confirmLogout(event)"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sidebar">
+        <a href="index.html">الرئيسية</a>
+        <a href="notes.html">ملازم وملاحظات</a>
+        <a href="videos.html">شروحات فيديو</a>
+        <a href="exams.html">الاختبارات</a>
+        <a href="schedule.html">الجدول الدراسي</a>
+        <a href="teachers.html" class="active">تواصل مع المدرسين</a>
+        <a href="leaders.html">لوحة الشرف</a>
+    </nav>
+
+    <main class="content">
+        <div class="selection-container">
+            <h2 id="pageTitle">الانضمام لمجموعة الواتساب</h2>
+            <p class="muted" style="text-align: center; margin-bottom: 20px;">يرجى تحديد الصف ونوع الطالب لتوجيهك للمجموعة المناسبة.</p>
+            
+            <form id="groupForm" onsubmit="handleGroupJoin(event)">
+                <div class="form-group">
+                    <label for="yearSelect"><i class="fas fa-layer-group"></i> اختر الصف الدراسي:</label>
+                    <select id="yearSelect" class="select-field" required>
+                        <option value="" disabled selected>-- حدد الصف --</option>
+                        <option value="first">الصف الأول الثانوي</option>
+                        <option value="second">الصف الثاني الثانوي</option>
+                        <option value="third">الصف الثالث الثانوي</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="genderSelect"><i class="fas fa-user"></i> نوع الطالب:</label>
+                    <select id="genderSelect" class="select-field" required>
+                        <option value="" disabled selected>-- حدد النوع --</option>
+                        <option value="boy">ولد</option>
+                        <option value="girl">بنت</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-btn"><i class="fas fa-sign-in-alt"></i> تم، انضمام إلى المجموعة</button>
+            </form>
+            
+        </div>
+    </main>
+    
+    <div class="study-assistant" id="studyAssistant">
+        <div class="assistant-bubble" id="assistantBubble">ابدأ يومك بتحديد أهداف صغيرة قابلة للتحقيق! 🚀</div>
+        <div class="assistant-icon" onclick="showNewTip()"><i class="fas fa-robot"></i></div>
+    </div>
+    <div id="logoutModal" class="modal">
+        <div class="modal-content"><p>هل أنت متأكد أنك تريد تسجيل الخروج؟</p><div class="modal-actions"><button id="confirmLogoutBtn" class="action-btn confirm-btn">نعم</button><button id="cancelLogoutBtn" class="action-btn cancel-btn">لا</button></div></div>
+    </div>
+
+    <script>
+        // دالة بسيطة لاستخراج المتغيرات من رابط الصفحة (URL)
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        };
+
+        // ********************************************************
+        // روابط مجموعات الواتساب (6 روابط مخصصة كما طلبت)
+        // يمكنك تغيير هذه الروابط بعد إنشاء المجموعات الخاصة بك
+        // ********************************************************
+        const whatsappGroups = {
+            // بيانات مس جهاد المصري (كمثال)
+            gehad_elmasry: {
+                // أولى ثانوي
+                'first-boy': 'https://link.to/gehad_first_boy_group',    // جروب الأولاد أولى ثانوي
+                'first-girl': 'https://link.to/gehad_first_girl_group',  // جروب البنات أولى ثانوي
+                
+                // ثانية ثانوي
+                'second-boy': 'https://link.to/gehad_second_boy_group',   // جروب الأولاد ثانية ثانوي
+                'second-girl': 'https://link.to/gehad_second_girl_group', // جروب البنات ثانية ثانوي
+                
+                // ثالثة ثانوي
+                'third-boy': 'https://link.to/gehad_third_boy_group',    // جروب الأولاد ثالثة ثانوي
+                'third-girl': 'https://link.to/gehad_third_girl_group',  // جروب البنات ثالثة ثانوي
+            },
+            // يمكنك إضافة بيانات مدرسين آخرين هنا...
+            ahmed_fawzy: {
+                // استخدم نفس الهيكل لجميع المدرسين
+                'third-boy': 'https://link.to/ahmed_third_boy_group', 
+                'third-girl': 'https://link.to/ahmed_third_girl_group', 
+            }
+        };
+
+        // ********************************************************
+        // دالة التعامل مع محاولة الانضمام للجروب
+        // ********************************************************
+        function handleGroupJoin(event) {
+            event.preventDefault();
+            
+            const teacherId = getUrlParameter('teacher');
+            const year = document.getElementById('yearSelect').value;
+            const gender = document.getElementById('genderSelect').value;
+            
+            if (!year || !gender) {
+                alert("برجاء اختيار الصف الدراسي ونوع الطالب أولاً.");
+                return;
+            }
+            
+            const groupKey = `${year}-${gender}`;
+            
+            // التحقق من وجود بيانات للمدرس
+            if (!whatsappGroups[teacherId]) {
+                 alert("عفواً، لا تتوفر مجموعات واتساب لهذا المدرس حالياً.");
+                 return;
+            }
+
+            const groupLink = whatsappGroups[teacherId][groupKey];
+
+            if (groupLink && groupLink.startsWith('http')) {
+                // فتح رابط الواتساب في نافذة جديدة
+                window.open(groupLink, '_blank');
+            } else {
+                alert("عفواً، لا يتوفر رابط لمجموعة الواتساب الخاصة بهذه المواصفات حالياً. (قد يكون الرابط غير مُعد بعد).");
+            }
+        }
+        
+        // ********************************************************
+        // دالة تحديث العنوان
+        // ********************************************************
+        function updatePageTitle() {
+            const teacherId = getUrlParameter('teacher');
+            let teacherName = 'المدرس'; 
+            
+            // يمكنك إضافة قاموس لأسماء المدرسين هنا لجعلها ديناميكية
+            const teacherNames = {
+                gehad_elmasry: 'مس جهاد المصري',
+                ahmed_fawzy: 'أ. أحمد فوزي',
+                // أضف المزيد...
+            };
+            
+            if(teacherNames[teacherId]) {
+                teacherName = teacherNames[teacherId];
+            }
+            
+            document.getElementById('pageTitle').textContent = `الانضمام لمجموعة الواتساب (${teacherName})`;
+        }
+        
+        // ... [بقية دوال JavaScript المشتركة] ...
+        function loadUserData() {
+            const currentUserData = localStorage.getItem('currentUser');
+            if (!currentUserData) {
+                window.location.href = 'login.html';
+                return;
+            }
+            const user = JSON.parse(currentUserData);
+            document.getElementById('welcomeMenu').textContent = "أهلاً يا " + user.name;
+        }
+
+        function toggleUserMenu() {
+            var menu = document.getElementById('userMenu');
+            menu.classList.toggle('active');
+        }
+
+        function confirmLogout(event) {
+            event.preventDefault(); 
+            document.getElementById('logoutModal').classList.add('visible');
+        }
+
+        document.getElementById('cancelLogoutBtn').addEventListener('click', function() {
+            document.getElementById('logoutModal').classList.remove('visible');
+        });
+
+        document.getElementById('confirmLogoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('currentUser'); 
+            window.location.href = 'login.html'; 
+        });
+        
+        const tips = ["لا تؤجل مذاكرة اليوم إلى الغد، التراكم هو العدو الأول! ⏱️","خذ فترات راحة قصيرة كل 45 دقيقة لتنشيط عقلك. ☕","النوم الجيد هو مفتاح التركيز، لا تستهن به أبداً. 😴","جرب طريقة بومودورو: 25 دقيقة مذاكرة، 5 دقائق راحة. 📝","قم بمراجعة سريعة قبل النوم لترسيخ المعلومات. 🌙"];
+        let currentTipIndex = 0;
+        const bubble = document.getElementById('assistantBubble');
+        
+        function showNewTip() {
+            currentTipIndex = (currentTipIndex + 1) % tips.length;
+            bubble.textContent = tips[currentTipIndex];
+            bubble.classList.remove('visible');
+            setTimeout(() => {
+                bubble.classList.add('visible');
+            }, 50);
+        }
+        
+        window.onload = function() {
+            loadUserData(); 
+            updatePageTitle();
+            bubble.classList.add('visible');
+            setInterval(showNewTip, 10000); 
+        };
+    </script>
+</body>
+</html>

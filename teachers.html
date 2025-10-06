@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل مع المدرسين - توبي</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        /* [نفس تنسيقات البطاقات من صفحات اختيار المدرس السابقة] */
+        .teacher-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .teacher-card {
+            display: block;
+            background-color: var(--surface-dark);
+            border: 1px solid var(--neon-purple);
+            border-radius: 12px;
+            padding: 20px 10px;
+            text-decoration: none;
+            color: var(--text-light);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .teacher-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px var(--neon-purple);
+            background-color: rgba(157, 0, 255, 0.15);
+        }
+        
+        .teacher-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            overflow: hidden;
+            border: 3px solid #007bff; /* لون أزرق لتمييز قسم التواصل */
+        }
+        
+        .teacher-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .teacher-card h4 {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            color: #007bff;
+        }
+        
+        .teacher-card p {
+            font-size: 0.9em;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="brand">
+            <h1 class="hidden-brand">منصة توبي التعليمية الشاملة</h1> 
+            <div class="muted">بالتعاون مع مس جهاد المصري وسنتر فيوتشر</div>
+        </div>
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleUserMenu()"><i class="fas fa-ellipsis-v"></i> </button>
+            <div class="user-menu" id="userMenu">
+                <div class="profile-summary"><div class="avatar menu-avatar" id="menuAvatar"><img src="" alt="avatar"></div><div id="welcomeMenu" style="font-weight: 600; margin-top: 5px;">أهلاً يا [اسم الطالب]</div> </div>
+                <hr><a href="results.html" class="menu-item"><i class="fas fa-chart-line"></i> درجاتي</a><a href="profile.html?action=changePass" class="menu-item"><i class="fas fa-lock"></i> تغيير كلمة السر</a><a href="profile.html?action=changeAvatar" class="menu-item"><i class="fas fa-image"></i> تغيير صورة البروفايل</a><a href="#" class="menu-item logout-link" onclick="confirmLogout(event)"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sidebar">
+        <a href="index.html">الرئيسية</a>
+        <a href="notes.html">ملازم وملاحظات</a>
+        <a href="videos.html">شروحات فيديو</a>
+        <a href="exams.html">الاختبارات</a>
+        <a href="schedule.html">الجدول الدراسي</a>
+        <a href="teachers.html" class="active">تواصل مع المدرسين</a>
+        <a href="leaders.html">لوحة الشرف</a>
+    </nav>
+
+    <main class="content">
+        <h2>تواصل مع مدرسي سنتر فيوتشر</h2>
+        <p class="muted">اختر المدرس للاطلاع على معلومات التواصل والانضمام لجروبات الدعم.</p>
+        
+        <section class="teacher-selection-grid"> 
+            
+            <a href="teacher_contact.html?teacher=gehad_elmasry" class="teacher-card">
+                <div class="teacher-avatar">
+                    <img src="placeholder-avatar.png" alt="صورة مس جهاد المصري"> 
+                </div>
+                <h4>مس جهاد المصري</h4>
+                <p>مدرسة الكيمياء</p>
+            </a>
+            
+            <a href="teacher_contact.html?teacher=ahmed_fawzy" class="teacher-card">
+                <div class="teacher-avatar">
+                    <img src="placeholder-avatar.png" alt="صورة أ. أحمد فوزي">
+                </div>
+                <h4>أ. أحمد فوزي</h4>
+                <p>مدرس الفيزياء</p>
+            </a>
+            
+            <a href="teacher_contact.html?teacher=saeed_shazly" class="teacher-card">
+                <div class="teacher-avatar">
+                    <img src="placeholder-avatar.png" alt="صورة أ. سعيد الشاذلي">
+                </div>
+                <h4>أ. سعيد الشاذلي</h4>
+                <p>مدرس الأحياء</p>
+            </a>
+
+        </section>
+    </main>
+    
+    <div class="study-assistant" id="studyAssistant">
+        <div class="assistant-bubble" id="assistantBubble">ابدأ يومك بتحديد أهداف صغيرة قابلة للتحقيق! 🚀</div>
+        <div class="assistant-icon" onclick="showNewTip()"><i class="fas fa-robot"></i></div>
+    </div>
+    <div id="logoutModal" class="modal">
+        <div class="modal-content"><p>هل أنت متأكد أنك تريد تسجيل الخروج؟</p><div class="modal-actions"><button id="confirmLogoutBtn" class="action-btn confirm-btn">نعم</button><button id="cancelLogoutBtn" class="action-btn cancel-btn">لا</button></div></div>
+    </div>
+
+    <script>
+        // [كود دوال loadUserData و toggleUserMenu و confirmLogout و showNewTip من الصفحات السابقة]
+    </script>
+</body>
+</html>
